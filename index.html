@@ -7,7 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
+    html, body { min-height: 100%; overflow-x: hidden; }
     body {
       font-family: 'Poppins', sans-serif;
       background: #f0f4ff;
@@ -244,6 +244,90 @@
       color: #d0daff;
       margin-top: 4px;
       opacity: 0.8;
+    }
+
+    /* Responsive mobile fixes */
+    @media (max-width: 760px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 18px;
+        gap: 10px;
+      }
+
+      nav .logo {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        font-size: 1.2rem;
+      }
+
+      nav ul {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 6px;
+      }
+
+      nav ul li {
+        flex: 1 1 120px;
+        min-width: 120px;
+      }
+
+      nav ul li a {
+        display: block;
+        text-align: center;
+        font-size: 0.88rem;
+        padding: 8px 0;
+      }
+
+      .hero {
+        padding: 50px 18px 40px;
+      }
+
+      .hero img,
+      .pfp-placeholder {
+        width: 110px;
+        height: 110px;
+      }
+
+      .hero h1 {
+        font-size: 1.85rem;
+      }
+
+      .hero p.tagline {
+        font-size: 0.96rem;
+      }
+
+      .btns {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn {
+        width: 100%;
+        max-width: 260px;
+        text-align: center;
+      }
+
+      section {
+        padding: 36px 16px;
+      }
+
+      .projects-grid {
+        gap: 14px;
+      }
+
+      .contact-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .contact-item .info {
+        width: 100%;
+        word-break: break-word;
+      }
     }
   </style>
 </head>
