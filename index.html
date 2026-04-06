@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rudraksh Thakare - Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f0f4ff;
+      color: #333;
+    }
+
+    /* NAV */
+    nav {
+      background: #4a6cf7;
+      padding: 14px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(74,108,247,0.3);
+    }
+    nav .logo {
+      color: white;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    nav ul li a {
+      color: #dce6ff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    nav ul li a:hover { color: white; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #4a6cf7 0%, #6a3de8 100%);
+      color: white;
+      padding: 70px 30px 60px;
+      text-align: center;
+    }
+    .hero img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid white;
+      object-fit: cover;
+      margin-bottom: 18px;
+      background: #cdd8ff;
+    }
+    .pfp-placeholder {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid white;
+      background: #7c9fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: 2rem; font-weight: 700; }
+    .hero p.tagline {
+      font-size: 1rem;
+      color: #d0daff;
+      margin: 8px 0 18px;
+    }
+    .hero .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.15s;
+      display: inline-block;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.92; }
+    .btn-white { background: white; color: #4a6cf7; }
+    .btn-outline { border: 2px solid white; color: white; background: transparent; }
+
+    /* SECTION COMMON */
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 50px 20px;
+    }
+    section h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #4a6cf7;
+      margin-bottom: 6px;
+      border-left: 4px solid #4a6cf7;
+      padding-left: 12px;
+    }
+    .section-line {
+      height: 2px;
+      width: 50px;
+      background: #4a6cf7;
+      margin: 6px 0 24px 16px;
+      border-radius: 2px;
+    }
+
+    /* ABOUT */
+    .about-card {
+      background: white;
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(74,108,247,0.08);
+      line-height: 1.75;
+      font-size: 0.95rem;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .skill-tag {
+      background: white;
+      border: 2px solid #4a6cf7;
+      color: #4a6cf7;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* EDUCATION */
+    .edu-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px 24px;
+      box-shadow: 0 2px 12px rgba(74,108,247,0.08);
+      margin-bottom: 14px;
+      border-left: 4px solid #4a6cf7;
+    }
+    .edu-card h3 { font-size: 1rem; font-weight: 700; color: #222; }
+    .edu-card .sub { color: #666; font-size: 0.88rem; margin-top: 3px; }
+    .edu-card .year { color: #4a6cf7; font-size: 0.82rem; margin-top: 4px; font-weight: 600; }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .project-card {
+      background: white;
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 2px 12px rgba(74,108,247,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border-top: 4px solid #4a6cf7;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 20px rgba(74,108,247,0.15);
+    }
+    .project-card .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+    .tag-academic { background: #e8edff; color: #4a6cf7; }
+    .tag-personal { background: #e6fff3; color: #1a8f5c; }
+    .project-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; color: #222; }
+    .project-card p { font-size: 0.85rem; color: #555; line-height: 1.65; margin-bottom: 14px; }
+    .project-card a {
+      font-size: 0.82rem;
+      color: #4a6cf7;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .project-card a:hover { border-color: #4a6cf7; }
+
+    /* CONTACT */
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .contact-item {
+      background: white;
+      border-radius: 10px;
+      padding: 16px 22px;
+      box-shadow: 0 2px 12px rgba(74,108,247,0.08);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .contact-item .icon {
+      width: 38px;
+      height: 38px;
+      background: #e8edff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-item .info { font-size: 0.88rem; }
+    .contact-item .info span { display: block; color: #888; font-size: 0.78rem; margin-bottom: 2px; }
+    .contact-item .info a { color: #4a6cf7; text-decoration: none; font-weight: 600; }
+    .contact-item .info a:hover { text-decoration: underline; }
+
+    /* FOOTER */
+    footer {
+      background: #2a2d45;
+      color: #aab0cc;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.82rem;
+    }
+    footer span { color: #4a6cf7; font-weight: 600; }
+
+    /* PFP upload hint */
+    .pfp-hint {
+      font-size: 0.75rem;
+      color: #d0daff;
+      margin-top: 4px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">RT</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <img src="rudra-pfp.jpeg" alt="Rudraksh Thakare" />
+  <h1>Rudraksh Thakare</h1>
+  <p class="tagline">MCA Student · MET Bhujbal Knowledge City</p>
+  <div class="btns">
+    <a href="#projects" class="btn btn-white">View Projects</a>
+    <a href="#contact" class="btn btn-outline">Contact Me</a>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Me</h2>
+  <div class="section-line"></div>
+  <div class="about-card">
+    Hi! I'm <strong>Rudraksh Thakare</strong>, a Computer Engineering student at <strong>MET Bhujbal Knowledge City</strong>.
+    I enjoy building web applications and learning new technologies. I like solving real-world problems through code,
+    whether it's building a healthcare management system or a smart weather dashboard.
+    I'm still learning and growing every day, and I'm excited to keep building cool things!
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="section-line"></div>
+  <div class="skills-grid">
+    <span class="skill-tag">HTML</span>
+    <span class="skill-tag">CSS</span>
+    <span class="skill-tag">JavaScript</span>
+    <span class="skill-tag">React</span>
+    <span class="skill-tag">Node.js</span>
+    <span class="skill-tag">Firebase</span>
+    <span class="skill-tag">Python</span>
+    <span class="skill-tag">Git & GitHub</span>
+    <span class="skill-tag">REST APIs</span>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <h2>Education</h2>
+  <div class="section-line"></div>
+
+  <div class="edu-card">
+    <h3>MCA– Engineering</h3>
+    <div class="sub">MET Bhujbal Knowledge City, Nashik</div>
+    <div class="year">2026 – Present</div>
+  </div>
+
+  <div class="edu-card">
+    <h3>Bachelor of Science in Computer Science</h3>
+    <div class="sub">RNC Arts JDB Commerce NSC Science College,Nashik</div>
+    <div class="year">Completed 2025</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="section-line"></div>
+  <div class="projects-grid">
+
+    <!-- Academic -->
+    <div class="project-card">
+      <span class="tag tag-academic">Academic Project</span>
+      <h3>Smart Healthcare System</h3>
+      <p>
+        A web-based healthcare management application that helps patients and doctors manage appointments,
+        records, and health data more efficiently using modern web technologies.
+      </p>
+      <span style="color:#aaa; font-size:0.8rem;">In Development</span>
+    </div>
+
+    <!-- Personal -->
+    <div class="project-card">
+      <span class="tag tag-personal">Personal Project</span>
+      <h3>BloodLink</h3>
+      <p>
+        A platform that connects blood donors with people in need. Users can register as donors,
+        search by blood group and location, and get connected quickly during emergencies.
+      </p>
+      <a href="https://bloodlink-8c919.web.app/" target="_blank">🔗 Live Demo →</a>
+    </div>
+
+    <!-- Personal -->
+    <div class="project-card">
+      <span class="tag tag-personal">Personal Project</span>
+      <h3>Smart Weather System</h3>
+      <p>
+        A weather dashboard that shows real-time weather information for any city using public weather APIs.
+        Built to learn API integration and dynamic UI rendering.
+      </p>
+      <a href="https://smart-weather-system.onrender.com" target="_blank">🔗 Live Demo →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="section-line"></div>
+  <div class="contact-list">
+
+    <div class="contact-item">
+      <div class="icon">📧</div>
+      <div class="info">
+        <span>Email</span>
+        <a href="mailto:rudrakshthakare55@gmail.com">rudrakshthakare55@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="icon">💼</div>
+      <div class="info">
+        <span>LinkedIn</span>
+        <a href="https://www.linkedin.com/in/rudrakshthakare" target="_blank">linkedin.com/in/rudrakshthakare</a>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="icon">🐙</div>
+      <div class="info">
+        <span>GitHub</span>
+        <a href="https://github.com/Rudraksh-Thakare" target="_blank">github.com/Rudraksh-Thakare</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Made with ❤️ by <span>Rudraksh Thakare</span> &nbsp;|&nbsp; 2026</p>
+</footer>
+
+</body>
+</html>
